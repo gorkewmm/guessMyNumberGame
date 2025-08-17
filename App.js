@@ -1,20 +1,48 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ImageBackground, SafeAreaView, StyleSheet, } from 'react-native';
+import StartGameScreen from './screens/StartGameScreen';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useState } from 'react';
+import GameScreen from './screens/GameScreen';
+import Colors from './constants/colors';
 
 export default function App() {
+  const [enteredInput, setEnteredInput] = useState()
+
+  function pickedNumberHandler(pickedNumber) {
+    setEnteredInput(pickedNumber)
+  }
+
+  let screen = <StartGameScreen onpickedNumber={pickedNumberHandler} />
+
+  if (enteredInput) {
+    screen = <GameScreen />
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    
+    <LinearGradient style={styles.rootScreen} colors={[Colors.primary700,Colors.accent500]} >
+      <ImageBackground
+        style={{ flex: 1 }}
+        source={require("./assets/images/dice.jpg")}
+        resizeMode="cover"
+        imageStyle={styles.backgroundImage}
+      >
+        <SafeAreaView style={styles.rootScreen} >
+          {screen}
+        </SafeAreaView>
+      </ImageBackground>
+    </LinearGradient>
+
+
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  rootScreen: {
+    flex: 1
   },
+  backgroundImage: {
+    opacity: 0.15
+  }
 });
