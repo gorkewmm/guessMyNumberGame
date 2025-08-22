@@ -1,6 +1,4 @@
 import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import Colors from '../constants/colors'
 
 const Title = ({children}) => {
     return (
@@ -14,12 +12,12 @@ export default Title
 
 const styles = StyleSheet.create({
     title:{
+    fontFamily: "open-sans-bold",
     fontSize:20,
-    fontWeight:"bold",
-    textAlign:"justify",
-    color: Colors.accent500,
+    textAlign:"center",
+    color: "white",
     padding:20,
     borderWidth:2,
-    borderColor: Colors.accent500
+    borderColor: "white"
   }
 })
